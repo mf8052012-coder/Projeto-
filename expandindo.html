@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expandindo Horizontes</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #090d12;
+    color: #d7dce2;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px;
+    background: #111820;
+    border: 1px solid #293746;
+    border-radius: 8px;
+}
+
+h1 {
+    color: #e4e9ef;
+    text-align: center;
+    letter-spacing: 3px;
+    font-size: 25px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #78899a;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin: 7px 0;
+    background: #192633;
+    border: 1px solid #34485a;
+    color: #dce5ed;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+}
+
+button:hover:not(:disabled) {
+    background: #26394a;
+}
+
+button:disabled {
+    color: #59636d;
+    background: #10151b;
+    border-color: #202a33;
+    cursor: not-allowed;
+}
+
+.voltar {
+    margin-top: 20px;
+    text-align: center;
+    background: #26313c;
+}
+
+#documento {
+    display: none;
+    line-height: 1.7;
+    white-space: normal;
+}
+
+#documento h2 {
+    color: #e1e8ef;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.metadados {
+    color: #9eabb8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.corpo-documento {
+    white-space: pre-line;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.keyword {
+    color: #ff4545;
+    font-weight: bold;
+}
+
+.aviso {
+    color: #78899a;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="menu">
+    <h1>EXPANDINDO HORIZONTES</h1>
+    <div class="subtitulo">SISTEMA INTERNO DE ARQUIVOS</div>
+
+    <button onclick="mostrarDocumentos()">DOCUMENTOS</button>
+
+    <div id="lista" style="display:none;">
+        <p style="color:#8495a5;font-size:12px;">ARQUIVOS DISPONÍVEIS</p>
+
+        <button id="botao0" onclick="abrirDocumento(0)">DOCUMENTO 01 — Expandindo Horizontes</button>
+        <button id="botao1" onclick="abrirDocumento(1)" disabled>DOCUMENTO 02 — Estrutura organizacional</button>
+        <button id="botao2" onclick="abrirDocumento(2)" disabled>DOCUMENTO 03 — Instalações e localização</button>
+        <button id="botao3" onclick="abrirDocumento(3)" disabled>DOCUMENTO 04 — Registros antigos</button>
+        <button id="botao4" onclick="abrirDocumento(4)" disabled>DOCUMENTO 05 — O destino dos Mini Titans</button>
+        <button id="botao5" onclick="abrirDocumento(5)" disabled>DOCUMENTO 06 — O verdadeiro objetivo</button>
+    </div>
+</div>
+
+<div id="documento">
+    <h2 id="tituloDocumento"></h2>
+    <div class="metadados" id="metadados"></div>
+    <div class="corpo-documento" id="corpoDocumento"></div>
+    <button class="voltar" onclick="voltar()">VOLTAR AOS DOCUMENTOS</button>
+</div>
+
+<div class="aviso">EXPANDINDO HORIZONTES — ACESSO AO SISTEMA</div>
+
+</div>
+
+<script>
+
+const documentos = [
+
+{
+titulo: "DOCUMENTO 01 — Expandindo Horizontes",
+classificacao: "Informativo",
+acesso: "Liberado",
+texto: `Decidi começar estes registros apresentando a organização Expandindo Horizontes.
+
+Publicamente, ela se apresenta como uma empresa especializada na reconstrução de locais atingidos por desastres e ataques de vilões.
+
+Seu trabalho envolve reconstruir edifícios, cidades e outras estruturas danificadas, ajudando as regiões afetadas a se recuperarem.
+
+Com o passar do tempo, a organização se expandiu e estabeleceu fundações e instalações em diferentes partes do mundo. Apesar de não ser muito conhecida pelo público geral, possui relações com governos e outras instituições.
+
+Acredito que o trabalho realizado por ela seja importante. Afinal, muitas comunidades dependem desse tipo de ajuda para recomeçar.
+
+A sede central fica na Líbia, junto ao Castelo Pangeia.
+
+Ainda pretendo descobrir mais sobre sua história, suas instalações e sua presença internacional.
+
+Por enquanto, quero registrar aquilo que considero essencial sobre ela.
+
+<span class="keyword">Vou mostrar</span> aos poucos aquilo que encontrar nestes registros.`
+},
+
+{
+titulo: "DOCUMENTO 02 — Estrutura organizacional",
+classificacao: "Organizacional",
+acesso: "Liberado",
+texto: `A Expandindo Horizontes possui uma estrutura hierárquica bem definida. Cada cargo possui responsabilidades específicas e ocupa uma posição dentro da organização.
+
+A hierarquia é dividida da seguinte maneira:
+
+1. Chefe — autoridade máxima da organização.
+
+2. Serafins — cientistas que ocupam posições de liderança e supervisionam projetos importantes.
+
+3. Querubins — responsáveis por coletar informações solicitadas pelo Chefe e pelos cientistas.
+
+4. Ofanins — conhecidos como Cavaleiros de Deus. São combatentes muito mais fortes que os Querubins.
+
+5. Pesquisadores de tecnologia — trabalham no desenvolvimento de equipamentos, máquinas, armas e outras tecnologias.
+
+6. Cientistas normais — participam de pesquisas e experimentos.
+
+7. Generais de guerra — responsáveis por comandar operações militares.
+
+8. Sargentos — auxiliam na organização e no comando das tropas.
+
+9. Guardas — responsáveis pela segurança das instalações.
+
+Atualmente, ocupo o cargo de Querubim. Minha função envolve reunir informações importantes e encaminhá-las aos responsáveis.
+
+Nem todos possuem acesso a todos os registros. Algumas informações são reservadas apenas aos cargos superiores.
+
+É uma estrutura que exige confiança e responsabilidade.
+
+Continuarei registrando aquilo que descobrir, para que <span class="keyword">a vocês</span> também seja possível compreender como a organização funciona.`
+},
+
+{
+titulo: "DOCUMENTO 03 — Instalações e localização",
+classificacao: "Informativo",
+acesso: "Liberado",
+texto: `A Expandindo Horizontes possui diversas instalações espalhadas pelo mundo.
+
+Esses locais são utilizados para pesquisas, desenvolvimento tecnológico, administração e atividades militares.
+
+Apesar da distância entre as instalações, todas fazem parte da mesma estrutura administrativa.
+
+A sede central está localizada na Líbia, junto ao Castelo Pangeia. É nesse local que se encontra o Chefe da organização.
+
+Uma estranha relação geográfica?
+
+Durante uma pesquisa sobre a localização da sede, encontrei algo curioso.
+
+Ao observar um mapa da Pangeia, percebi que a região onde atualmente está a Líbia fica praticamente no meio do antigo supercontinente.
+
+O mais estranho é que o Castelo Pangeia também parece estar localizado no centro daquela formação continental.
+
+Não encontrei nenhum registro explicando essa escolha.
+
+Pode ser apenas uma coincidência, mas ainda me pergunto por que a sede foi construída justamente naquele local e por que recebeu esse nome.
+
+Talvez exista uma explicação que ainda não encontrei.
+
+Pretendo descobrir o que levou a organização a escolher aquele lugar e como um local tão específico acabou se tornando seu centro.
+
+Por enquanto, essa é apenas uma observação pessoal.`
+},
+
+{
+titulo: "DOCUMENTO 04 — Registros antigos",
+classificacao: "Histórico de pesquisa",
+acesso: "Restrito",
+texto: `Durante uma consulta a registros antigos, encontrei referências aos Mini Titans.
+
+Os documentos indicam que eles foram utilizados em projetos de pesquisa relacionados a uma dimensão.
+
+As informações disponíveis sugerem que os setores científicos não os tratavam como indivíduos, mas como recursos disponíveis para os experimentos.
+
+Em alguns registros, aparecem referências a eles como reservas ou materiais substituíveis.
+
+Ainda não consegui descobrir todos os detalhes sobre o início desses projetos, nem por qual motivo os Mini Titans foram escolhidos.
+
+O que mais me chama a atenção é a diferença entre a imagem pública da organização e o conteúdo desses registros.
+
+Uma instituição que trabalha reconstruindo lugares destruídos também esteve envolvida em pesquisas com consequências tão graves?
+
+Não encontrei respostas suficientes.
+
+Alguns pesquisadores pareciam considerar suas próprias decisões acima de qualquer questionamento, agindo como se fossem um <span class="keyword">deus</span>.
+
+Preciso continuar investigando.`
+},
+
+{
+titulo: "DOCUMENTO 05 — O destino dos Mini Titans",
+classificacao: "Histórico confidencial",
+acesso: "Restrito",
+texto: `Consegui consultar outros registros relacionados aos projetos envolvendo os Mini Titans.
+
+As informações confirmam que todos os Mini Titans envolvidos nesses experimentos morreram.
+
+A dimensão relacionada às pesquisas também foi destruída.
+
+Entretanto, não encontrei provas de que a Expandindo Horizontes tenha sido responsável pela destruição da dimensão.
+
+Os documentos disponíveis não explicam completamente quem autorizou os projetos ou quais setores participaram de todas as decisões.
+
+O tratamento dado aos Mini Titans continua sendo uma das partes mais difíceis de compreender.
+
+Eles foram tratados como recursos substituíveis, mesmo sendo indivíduos.
+
+Quanto mais descubro, mais percebo que existe uma parte da história da organização que não é conhecida pelo público.
+
+Não sei até que ponto os membros atuais conhecem esses acontecimentos.
+
+Talvez algumas pessoas tenham acesso a informações que outras nunca poderão consultar.
+
+Ainda preciso entender quem realmente <span class="keyword">assume o controle</span> das decisões mais importantes dentro da organização.`
+},
+
+{
+titulo: "DOCUMENTO 06 — O verdadeiro objetivo",
+classificacao: "Confidencial",
+acesso: "Restrito",
+texto: `Depois de analisar os registros disponíveis, acredito que a Expandindo Horizontes possui objetivos muito maiores do que reconstrução e desenvolvimento.
+
+O Chefe pretende ampliar a influência da organização até que ela consiga controlar a maioria dos países.
+
+O trabalho de reconstrução não é apenas uma atividade pública. Ele também permite estabelecer relações com governos, conquistar a confiança da população e aumentar a presença da organização em diferentes regiões.
+
+A sede na Líbia, o Castelo Pangeia, as instalações internacionais e os projetos científicos parecem fazer parte de uma estrutura muito maior.
+
+Ainda não sei até onde esse plano avançou ou quantas pessoas dentro da organização conhecem seus verdadeiros objetivos.
+
+Estou enviando estes registros aos heróis porque acredito que eles precisam saber o que está acontecendo.
+
+Minha relação com eles terminou de maneira complicada. Fui considerado um traidor, mas não posso simplesmente ignorar aquilo que descobri.
+
+Não espero que acreditem em tudo imediatamente. Quero apenas que tenham acesso às informações e possam tirar suas próprias conclusões.
+
+Ainda não sei de que lado estou.
+
+Acredito que parte do trabalho da organização seja importante, mas não consigo ignorar o que encontrei em seus próprios arquivos.
+
+Essas informações não podem permanecer escondidas para sempre.
+
+Talvez a próxima descoberta mude tudo.`
+}
+
+];
+
+const senhas = {
+    3: "como um",
+    4: "deus",
+    5: "Vou mostrar a vocês como um deus assume o controle"
+};
+
+let desbloqueados = JSON.parse(
+    localStorage.getItem("eh_desbloqueados") || "[true,false,false,false,false,false]"
+);
+
+function salvarProgresso() {
+    localStorage.setItem(
+        "eh_desbloqueados",
+        JSON.stringify(desbloqueados)
+    );
+}
+
+function mostrarDocumentos() {
+    document.getElementById("lista").style.display = "block";
+    atualizarLista();
+}
+
+function atualizarLista() {
+    for (let i = 0; i < documentos.length; i++) {
+        const botao = document.getElementById("botao" + i);
+        botao.disabled = !desbloqueados[i];
+
+        if (!desbloqueados[i]) {
+            botao.innerText = documentos[i].titulo + " — BLOQUEADO";
+        } else {
+            botao.innerText = documentos[i].titulo;
+        }
+    }
+}
+
+function normalizar(texto) {
+    return texto.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function abrirDocumento(indice) {
+
+    if (!desbloqueados[indice]) {
+        return;
+    }
+
+    if (senhas[indice]) {
+        const tentativa = prompt("SENHA NECESSÁRIA:");
+
+        if (tentativa === null ||
+            normalizar(tentativa) !== normalizar(senhas[indice])) {
+            alert("SENHA INCORRETA. ACESSO NEGADO.");
+            return;
+        }
+    }
+
+    const doc = documentos[indice];
+
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("documento").style.display = "block";
+
+    document.getElementById("tituloDocumento").innerText = doc.titulo;
+
+    document.getElementById("metadados").innerHTML =
+        "Autor: Arthur<br>" +
+        "Categoria: Registro pessoal<br>" +
+        "Classificação: " + doc.classificacao + "<br>" +
+        "Acesso: " + doc.acesso;
+
+    document.getElementById("corpoDocumento").innerHTML = doc.texto;
+
+    if (indice < documentos.length - 1) {
+        desbloqueados[indice + 1] = true;
+        salvarProgresso();
+    }
+}
+
+function voltar() {
+    document.getElementById("documento").style.display = "none";
+    document.getElementById("menu").style.display = "block";
+    atualizarLista();
+}
+
+atualizarLista();
+
+</script>
+
+</body>
+</html>
