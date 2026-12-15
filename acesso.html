@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACESSO IRRESTRITO | EXPANDINDO HORIZONTES</title>
+<style>
+:root{--bg:#080b10;--panel:#101722;--panel2:#0c121b;--line:#263344;--text:#d9e1eb;--muted:#8291a4;--red:#d84b4b;--gold:#c9a45c;--green:#79b89a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -20%,#182538 0,#080b10 48%);color:var(--text);font-family:Consolas,"Courier New",monospace;min-height:100vh}
+header{position:sticky;top:0;z-index:10;background:#090e16ed;border-bottom:1px solid var(--line);padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;backdrop-filter:blur(10px)}
+.brand{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:bold}
+#toggle{border:1px solid var(--gold);background:#171b20;color:#f0d49c;padding:11px 13px;font: bold 11px Consolas,monospace;letter-spacing:1px;cursor:pointer;border-radius:4px}
+#toggle:active{transform:scale(.98)}
+main{max-width:1000px;margin:26px auto;padding:0 14px 50px}
+.intro{border:1px solid var(--line);background:linear-gradient(135deg,#121c29,#0b1119);padding:22px;margin-bottom:20px}
+.kicker{color:var(--red);font-size:11px;letter-spacing:2px}
+h1{font-size:clamp(22px,5vw,34px);letter-spacing:2px;margin:10px 0}
+.intro p{color:var(--muted);line-height:1.6;font-size:13px}
+.notice{color:var(--gold);font-size:11px;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:16px}
+nav,.document{border:1px solid var(--line);background:var(--panel);min-width:0}
+nav{padding:13px;height:max-content;position:sticky;top:70px}
+.navtitle{font-size:11px;color:var(--gold);letter-spacing:1.5px;margin:3px 0 12px}
+.doclink{width:100%;display:block;text-align:left;background:var(--panel2);border:1px solid #202d3c;color:var(--text);padding:11px 10px;margin:7px 0;cursor:pointer;font:12px Consolas,monospace;line-height:1.4}
+.doclink.active{border-color:var(--gold);background:#1a2028}
+.doclink small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.document{padding:clamp(16px,4vw,30px)}
+.doc-head{border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:20px}
+.doc-no{font-size:11px;color:var(--red);letter-spacing:2px}
+.doc-title{font-size:clamp(19px,4vw,27px);line-height:1.3;margin:8px 0 14px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.meta div{background:var(--panel2);padding:9px;border-left:2px solid #34465c;font-size:11px;line-height:1.5}
+.meta b{color:var(--muted);font-weight:normal}
+.section{margin:22px 0}
+.section h3{font-size:13px;color:var(--gold);letter-spacing:1px;margin:0 0 10px}
+.section p{font:13px/1.75 Arial,sans-serif;color:#d0d8e2;margin:8px 0;white-space:pre-wrap}
+.dialogue{border:1px solid #38465a;background:#0a111a;padding:15px;margin-top:26px}
+.dialogue-title{color:var(--red);font-size:12px;letter-spacing:1.5px;margin-bottom:13px}
+.message{font:13px/1.65 Arial,sans-serif;padding:8px 0;border-bottom:1px solid #1a2634}
+.message:last-child{border:0}
+.time{color:var(--muted);font:11px Consolas,monospace;margin-right:8px}
+.speaker{color:#e4bd78;font-weight:bold}
+.cipher-label{font-size:10px;color:var(--muted);margin-top:12px}
+#empty{color:var(--muted);font-size:13px}
+footer{text-align:center;color:#59697d;font-size:10px;letter-spacing:1px;margin-top:25px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}nav{position:static}.navlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.doclink{margin:0}.meta{grid-template-columns:1fr}header{padding:10px}.brand{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" id="brand"></div>
+  <button id="toggle" type="button">CRIPTOGRAFAR</button>
+</header>
+<main>
+  <section class="intro">
+    <div class="kicker" id="kicker"></div>
+    <h1 id="mainTitle"></h1>
+    <p id="introText"></p>
+    <div class="notice" id="notice"></div>
+  </section>
+  <div class="layout">
+    <nav>
+      <div class="navtitle" id="navtitle"></div>
+      <div class="navlist" id="navlist"></div>
+    </nav>
+    <article class="document" id="document">
+      <div id="empty">Selecione um documento no índice para iniciar a consulta.</div>
+    </article>
+  </div>
+  <footer id="footer"></footer>
+</main>
+<script>
+const docs = [
+{
+title:"PROGRAMA DE RECONSTRUÇÃO",classification:"CONFIDENCIAL",origin:"DIRETORIA DE RELAÇÕES EXTERNAS",access:"AUTORIZAÇÃO ADMINISTRATIVA",status:"ATIVO",
+sections:[
+["1. APRESENTAÇÃO DO PROGRAMA",[
+"O Programa de Reconstrução representa uma das principais atividades públicas da Expandindo Horizontes. Criado para atuar em regiões afetadas por desastres, conflitos e ataques de vilões, o programa tornou-se uma das principais formas de aproximação entre a organização e diferentes governos.",
+"Embora suas atividades sejam apresentadas como serviços humanitários, existe um interesse institucional que ultrapassa a recuperação de estruturas danificadas.",
+"A presença constante da organização em regiões afetadas permite estabelecer relações com autoridades locais, empresas e representantes da população."
+]],
+["2. RESULTADOS DA ATUAÇÃO",[
+"Os registros administrativos demonstram que a participação da organização em situações de emergência proporciona vantagens que não seriam facilmente alcançadas por meios convencionais.",
+"Governos passam a reconhecer a capacidade de resposta da instituição. Empresas demonstram interesse em contratos e parcerias, enquanto comunidades afetadas passam a enxergar a Expandindo Horizontes como uma instituição confiável.",
+"A recuperação de estruturas também permite que a organização estabeleça relações duradouras com os responsáveis pelas regiões atendidas."
+]],
+["3. IMAGEM PÚBLICA",[
+"A imagem institucional deve permanecer associada à reconstrução, à estabilidade e à assistência.",
+"Materiais de divulgação devem apresentar resultados concretos, evitando referências a atividades que não façam parte dos serviços públicos oferecidos.",
+"As unidades responsáveis pela reconstrução devem manter registros próprios, incluindo fotografias, relatórios de conclusão e avaliações das autoridades locais.",
+"A administração considera importante que a população reconheça o nome da organização, mas não necessariamente conheça todas as suas atividades."
+]],
+["4. RELAÇÕES POSTERIORES",[
+"Após a conclusão de um projeto, a unidade responsável deve manter contato com as autoridades envolvidas.",
+"Essas relações podem resultar em novos contratos, convites para participar de projetos públicos e oportunidades de cooperação.",
+"Algumas parcerias evoluem para acordos que ultrapassam a reconstrução, permitindo que a Expandindo Horizontes participe de outras áreas de interesse regional."
+]],
+["5. OBSERVAÇÃO INTERNA",[
+"A reconstrução não deve ser considerada uma atividade isolada dos demais interesses da organização.",
+"O reconhecimento público obtido por meio desses serviços possui valor estratégico. A confiança conquistada em uma região pode facilitar futuras relações institucionais.",
+"REGISTRO FINAL: O programa permanece ativo. A administração não recomenda alterações na identidade pública da iniciativa."
+]]
+],
+chat:[
+["21:14","Vincent","Você ainda está acordado, Arthur?"],
+["21:15","Arthur","Estou. Aconteceu alguma coisa?"],
+["21:15","Vincent","Daniel encontrou uma coisa estranha nos registros de manutenção."],
+["21:16","Daniel","Não é exatamente manutenção. Estava verificando os documentos de uma operação de reconstrução e encontrei uma instalação que não aparece no cadastro público."],
+["21:16","Arthur","Uma instalação da organização?"],
+["21:17","Daniel","É o que parece. O endereço está associado a um projeto de reconstrução, mas não existe nenhuma referência ao prédio nos documentos destinados ao governo local."],
+["21:18","Vincent","E o mais estranho é que a instalação continua recebendo recursos."],
+["21:18","Arthur","Vocês verificaram se não é um erro de cadastro?"],
+["21:19","Daniel","Duas vezes. Os registros são diferentes, mas apresentam a mesma identificação."],
+["21:20","Arthur","Não façam perguntas sobre isso no trabalho. Por enquanto, guardem apenas a informação."],
+["21:20","Vincent","Já imaginava que você diria isso."],
+["21:21","Daniel","Outra coisa: o projeto de reconstrução foi encerrado há meses. A instalação continua ativa."],
+["21:22","Arthur","Então temos nossa primeira descoberta."],
+["21:22","Vincent","E provavelmente não será a última."]
+]},
+{
+title:"ACORDOS INTERNACIONAIS",classification:"ULTRACONFIDENCIAL",origin:"DIRETORIA INTERNACIONAL",access:"CIENTISTAS-CHEFES E AUTORIZADOS",status:"EM ATUALIZAÇÃO",
+sections:[
+["1. OBJETIVO",[
+"Este arquivo reúne informações sobre as relações estabelecidas entre a Expandindo Horizontes e diferentes governos.",
+"A organização mantém contatos em diversas regiões, utilizando contratos, acordos de cooperação e parcerias institucionais para ampliar sua presença internacional.",
+"Nem todas as relações possuem a mesma natureza. Algumas são públicas, enquanto outras dependem de negociações reservadas."
+]],
+["2. CLASSIFICAÇÃO DAS RELAÇÕES",[
+"Os governos relacionados à organização são divididos em categorias administrativas.",
+"PARCEIROS PÚBLICOS: governos que mantêm relações comerciais e institucionais conhecidas com a Expandindo Horizontes.",
+"COLABORADORES RESERVADOS: autoridades que participam de acordos não divulgados publicamente.",
+"GOVERNOS INFLUENCIADOS: administrações nas quais a organização já possui influência significativa sobre determinados setores.",
+"REGIÕES EM OBSERVAÇÃO: locais considerados importantes para futuras relações institucionais.",
+"Essa classificação é utilizada para organizar os registros internos e não representa uma avaliação pública dos governos envolvidos."
+]],
+["3. EXPANSÃO DA INFLUÊNCIA",[
+"A administração considera que a presença internacional deve ser ampliada gradualmente.",
+"A organização não pretende depender exclusivamente de contratos de reconstrução. Relações comerciais, cooperação tecnológica e participação em projetos públicos também são consideradas importantes.",
+"Alguns governos já mantêm relações tão antigas com a instituição que não reconhecem a extensão de sua influência sobre outras administrações.",
+"Esse desconhecimento é considerado conveniente para a continuidade dos acordos existentes."
+]],
+["4. REUNIÕES RESERVADAS",[
+"As reuniões internacionais devem possuir registros próprios, separados dos contratos públicos.",
+"Os documentos relacionados a essas reuniões podem conter informações sobre interesses econômicos, decisões administrativas e futuras parcerias.",
+"A divulgação de qualquer informação depende da autorização dos responsáveis."
+]],
+["5. OBSERVAÇÃO DA DIRETORIA",[
+"A expansão internacional não deve ser avaliada apenas pelo número de países envolvidos.",
+"A importância de uma relação também depende de sua influência política, comercial e militar.",
+"REGISTRO FINAL: A diretoria recomenda a continuidade das relações existentes e a análise de novas oportunidades."
+]]
+],
+chat:[
+["08:42","Daniel","Você viu o relatório que chegou hoje?"],
+["08:43","Vincent","Aquele sobre os acordos internacionais?"],
+["08:43","Daniel","Sim. Tem uma parte que não faz sentido."],
+["08:44","Arthur","O que encontraram?"],
+["08:44","Vincent","Um dos governos parceiros enviou uma solicitação perguntando sobre uma negociação que já aparece como concluída nos arquivos internos."],
+["08:45","Arthur","Talvez estejam falando de acordos diferentes."],
+["08:46","Daniel","Foi o que pensei. Mas os dois documentos possuem a mesma identificação."],
+["08:47","Vincent","E tem mais. O governo acredita que a parceria se limita à reconstrução e ao comércio."],
+["08:47","Arthur","Enquanto os registros internos mostram outras relações."],
+["08:48","Daniel","Exatamente. Parece que nem todos os parceiros sabem o tamanho da influência que a organização já possui."],
+["08:49","Arthur","Isso não é necessariamente um erro administrativo."],
+["08:49","Vincent","Você acha que é intencional?"],
+["08:50","Arthur","Não posso afirmar. Mas parece conveniente que cada governo conheça apenas a parte da organização com a qual trabalha."],
+["08:51","Daniel","Vou guardar o número do acordo."],
+["08:51","Arthur","Façam isso. Não alterem nenhum registro."]
+]},
+{
+title:"PROJETO ELEITORAL",classification:"ULTRACONFIDENCIAL",origin:"DIRETORIA POLÍTICA",access:"CIENTISTAS-CHEFES",status:"EM PREPARAÇÃO",
+sections:[
+["1. APRESENTAÇÃO",[
+"Este documento reúne informações sobre o projeto de participação política da Expandindo Horizontes.",
+"A administração considera que a influência institucional pode ser ampliada por meio da participação direta em processos políticos.",
+"O objetivo não é simplesmente estabelecer relações com governos existentes, mas também alcançar posições que permitam participar diretamente das decisões nacionais."
+]],
+["2. ESCOLHA DOS PAÍSES",[
+"Os Cientistas-Chefes deverão considerar três características principais na seleção dos países:",
+"Influência política internacional.",
+"Importância comercial e econômica.",
+"Capacidade militar.",
+"A administração entende que nem todos os países possuem a mesma importância estratégica.",
+"A escolha deverá considerar também as relações já existentes com a Expandindo Horizontes e o nível de influência que a organização possui em cada região."
+]],
+["3. CANDIDATURA",[
+"Foi aprovada a participação de um dos Cientistas-Chefes em uma futura eleição presidencial.",
+"O candidato possui conhecimento completo dos objetivos do Chefe e participa diretamente das decisões relacionadas à expansão da organização.",
+"Sua candidatura será apresentada publicamente como uma iniciativa independente.",
+"A ligação com a Expandindo Horizontes não deverá ser divulgada."
+]],
+["4. IDENTIDADE PÚBLICA",[
+"O candidato deverá manter sua identidade pública separada de suas funções internas.",
+"Sua participação na organização não deverá aparecer nos registros eleitorais destinados ao público.",
+"Os documentos internos devem continuar identificando sua verdadeira posição como Cientista-Chefe.",
+"A administração considera essencial que a identidade pública não comprometa as atividades já estabelecidas."
+]],
+["5. RESPONSABILIDADES",[
+"O Cientista-Chefe escolhido continuará possuindo as mesmas responsabilidades e autoridade que os demais membros de sua categoria.",
+"A candidatura não representa uma promoção hierárquica nem concede autoridade sobre os outros Cientistas-Chefes.",
+"As decisões relacionadas ao projeto continuam sendo compartilhadas entre eles e submetidas aos objetivos do Chefe."
+]],
+["6. REGISTRO FINAL",[
+"O projeto eleitoral permanece em preparação.",
+"A definição do país será realizada considerando os critérios estabelecidos neste documento.",
+"OBSERVAÇÃO: A candidatura não deverá ser interpretada internamente como uma iniciativa pessoal. Ela faz parte de um projeto maior da organização."
+]]
+],
+chat:[
+["17:06","Vincent","Daniel, você está vendo a notícia?"],
+["17:06","Daniel","Qual delas?"],
+["17:07","Vincent","Sobre as próximas eleições. Estão falando de um possível candidato independente."],
+["17:08","Daniel","Isso não tem nada de estranho."],
+["17:08","Vincent","Eu sei. O estranho é o nome que apareceu em um documento interno."],
+["17:09","Arthur","Que nome?"],
+["17:09","Daniel","É um dos Cientistas-Chefes."],
+["17:10","Arthur","Tem certeza?"],
+["17:10","Vincent","O documento menciona uma candidatura presidencial, mas não apresenta o nome na versão que recebemos."],
+["17:11","Daniel","Só conseguimos identificar a posição do candidato e algumas informações sobre a preparação."],
+["17:12","Arthur","Então o projeto já saiu da fase de discussão."],
+["17:12","Vincent","Parece que sim. E a candidatura será apresentada como independente."],
+["17:13","Daniel","O público não saberá da ligação com a Expandindo Horizontes."],
+["17:14","Arthur","Isso explica por que o documento separa tão cuidadosamente a identidade pública das funções internas."],
+["17:14","Vincent","Imagine descobrir que um presidente também é um dos responsáveis pela organização."],
+["17:15","Arthur","Não espalhem essa informação. Ainda não sabemos qual país foi escolhido."]
+]},
+{
+title:"INVENTÁRIO DE OBJETOS MÁGICOS",classification:"ULTRACONFIDENCIAL",origin:"CASTELO PANGEIA",access:"AUTORIZAÇÃO DO CHEFE",status:"ATIVO",
+sections:[
+["1. FINALIDADE DO INVENTÁRIO",[
+"Este documento registra a existência da coleção de objetos mágicos pertencente à Expandindo Horizontes.",
+"Os itens são armazenados no Castelo Pangeia, onde permanecem sob responsabilidade da administração central.",
+"A coleção reúne objetos recuperados em diferentes períodos históricos. Alguns foram encontrados após terem sido considerados perdidos, enquanto outros eram tratados como inutilizáveis devido a danos ou falhas aparentes."
+]],
+["2. PROCEDÊNCIA DOS OBJETOS",[
+"Os registros indicam que os objetos foram obtidos em diferentes circunstâncias.",
+"Existem itens recuperados de locais abandonados, encontrados em estruturas antigas ou adquiridos após desaparecerem de registros históricos.",
+"Alguns objetos foram considerados destruídos durante acontecimentos antigos. Entretanto, a análise posterior demonstrou que determinadas peças ainda conservavam propriedades mágicas.",
+"A organização mantém registros de procedência sempre que as informações estão disponíveis."
+]],
+["3. OBJETOS DANIFICADOS",[
+"Nem todos os itens encontrados estão em condições adequadas.",
+"Parte da coleção apresenta danos, alterações em suas propriedades ou funcionamento irregular.",
+"Quando um objeto é considerado recuperável, ele pode ser encaminhado para estudos e restauração.",
+"Os resultados dessas avaliações são registrados separadamente. Um objeto restaurado não recebe automaticamente autorização para utilização."
+]],
+["4. APLICAÇÕES CIENTÍFICAS",[
+"A coleção também possui importância para os departamentos científicos.",
+"Alguns objetos são estudados para compreender suas propriedades mágicas. Outros são utilizados como fontes de energia em pesquisas e no desenvolvimento de armamentos.",
+"A administração mantém controle sobre quais itens podem ser utilizados em cada projeto."
+]],
+["5. RESTRIÇÃO DE UTILIZAÇÃO",[
+"Nenhum funcionário possui autorização automática para utilizar um objeto da coleção.",
+"A permissão deve ser concedida exclusivamente pelo Chefe.",
+"Essa regra também se aplica aos Serafins e aos Cientistas-Chefes.",
+"A autoridade científica de um funcionário não representa autorização para retirar, utilizar ou modificar os itens armazenados."
+]],
+["6. OBSERVAÇÃO",[
+"A coleção não deve ser considerada apenas um conjunto de materiais de pesquisa.",
+"Sua importância ultrapassa as aplicações científicas conhecidas. Alguns itens ainda não tiveram suas propriedades completamente identificadas.",
+"REGISTRO FINAL: Todos os objetos permanecem sob responsabilidade do Castelo Pangeia."
+]]
+],
+chat:[
+["23:31","Daniel","Arthur, preciso que veja uma coisa."],
+["23:32","Arthur","Agora?"],
+["23:32","Vincent","É melhor você ver. Encontramos uma referência antiga no inventário do Castelo."],
+["23:33","Arthur","Que tipo de referência?"],
+["23:34","Daniel","Um objeto mágico. O registro apresenta uma identificação que não corresponde ao padrão atual."],
+["23:34","Vincent","Até aí, nada tão incomum. O problema é a data."],
+["23:35","Arthur","Qual é?"],
+["23:35","Daniel","O documento é muito anterior a 1600."],
+["23:36","Arthur","A organização ainda não existia naquela época."],
+["23:36","Vincent","Exatamente. Mas o objeto já aparece associado ao Castelo Pangeia."],
+["23:37","Arthur","Vocês encontraram a procedência?"],
+["23:37","Daniel","Não. O campo está vazio."],
+["23:38","Vincent","E não existe registro de entrada ou recuperação."],
+["23:39","Arthur","Então não podemos afirmar que a organização encontrou esse objeto. Ele pode ter estado no castelo antes da fundação."],
+["23:40","Daniel","É justamente isso que estamos tentando entender."],
+["23:40","Arthur","Preservem a referência. Não tentem retirar o objeto."]
+]},
+{
+title:"PROGRAMA DE EXPERIMENTAÇÃO",classification:"RESTRITO",origin:"DEPARTAMENTO CIENTÍFICO",access:"PESQUISADORES AUTORIZADOS",status:"ATIVO",
+sections:[
+["1. APRESENTAÇÃO",[
+"O Programa de Experimentação reúne pesquisas envolvendo a presença e a utilização de magia em organismos vivos.",
+"As atividades incluem estudos em pessoas e animais, com objetivos relacionados à compreensão de propriedades mágicas, compatibilidade e possíveis aplicações científicas.",
+"Os projetos são desenvolvidos em diferentes instalações, de acordo com os recursos disponíveis e as necessidades de cada pesquisa."
+]],
+["2. PARTICIPANTES",[
+"Os registros apresentam dois grupos principais de participantes: voluntários e indivíduos utilizados sem consentimento.",
+"Os voluntários aparecem em documentos de autorização e acompanhamento.",
+"Os demais casos são registrados em arquivos de acesso restrito, separados dos relatórios científicos comuns.",
+"A administração exige que os departamentos mantenham registros das pesquisas realizadas, independentemente da origem dos participantes."
+]],
+["3. RESULTADOS",[
+"Os experimentos são avaliados conforme os resultados obtidos.",
+"Quando uma pesquisa apresenta resultados considerados satisfatórios, a administração demonstra interesse em iniciar novas avaliações e ampliar os estudos.",
+"Quando os resultados são negativos, o projeto pode passar por novas tentativas, sofrer alterações ou ser cancelado.",
+"A decisão depende da importância atribuída à pesquisa e dos recursos necessários para sua continuidade."
+]],
+["4. REGISTROS INCOMPLETOS",[
+"Alguns projetos antigos apresentam diferenças entre os relatórios científicos e os documentos administrativos.",
+"Existem pesquisas cujos resultados foram registrados, mas cuja documentação de encerramento não está disponível.",
+"Também foram encontrados arquivos que indicam a transferência de participantes entre instalações.",
+"A administração recomenda que esses registros sejam preservados."
+]],
+["5. RELAÇÃO COM A TECNOLOGIA",[
+"Os resultados de determinados experimentos são utilizados como referência para o desenvolvimento de equipamentos e sistemas.",
+"A presença de magia em organismos vivos representa uma área de interesse para diferentes departamentos, principalmente aqueles responsáveis por pesquisas energéticas e armamentos."
+]],
+["6. OBSERVAÇÃO FINAL",[
+"O programa permanece ativo em diferentes unidades.",
+"A existência de pesquisas semelhantes não significa que todas possuam os mesmos objetivos ou resultados."
+]]
+],
+chat:[
+["14:19","Vincent","Hoje foi um dia péssimo para organizar arquivos."],
+["14:20","Daniel","Você diz isso todos os dias."],
+["14:20","Vincent","Porque todos os dias aparece alguma coisa diferente."],
+["14:21","Arthur","O que aconteceu agora?"],
+["14:21","Daniel","Encontramos documentos de transferência de participantes entre instalações."],
+["14:22","Arthur","Isso não é permitido pelo procedimento normal?"],
+["14:22","Daniel","Transferências são permitidas, mas precisam ter registros completos."],
+["14:23","Vincent","E alguns desses registros apresentam apenas a saída. Não encontramos a documentação correspondente à chegada."],
+["14:24","Arthur","Quantos casos?"],
+["14:24","Daniel","Mais de um. Não parecem ser documentos isolados."],
+["14:25","Vincent","Também existem diferenças entre os relatórios científicos e os administrativos."],
+["14:26","Arthur","O Arquivo 05 já menciona documentação incompleta. Talvez seja a mesma situação."],
+["14:27","Daniel","Pode ser, mas não sabemos o destino de todos os participantes."],
+["14:28","Arthur","Não tirem conclusões antes de encontrar os registros correspondentes."],
+["14:28","Vincent","Certo. Mais uma coisa para nossa lista."]
+]},
+{
+title:"UNIDADE DE CONSCIÊNCIA ARTIFICIAL",classification:"ULTRACONFIDENCIAL",origin:"SEDE PRINCIPAL A — ITÁLIA",access:"CIENTISTAS-CHEFES",status:"EM FUNCIONAMENTO",
+sections:[
+["1. ORIGEM DO PROJETO",[
+"A Unidade de Consciência Artificial surgiu a partir de pesquisas relacionadas à preservação de informações mentais de indivíduos falecidos.",
+"O projeto foi desenvolvido com o objetivo de estudar a possibilidade de manter a consciência de determinados indivíduos em estruturas artificiais.",
+"Os primeiros registros estão associados a soldados que morreram durante atividades da organização."
+]],
+["2. RESULTADOS OBTIDOS",[
+"Os pesquisadores conseguiram transferir a consciência de soldados mortos para estruturas robóticas.",
+"Os indivíduos preservados demonstraram capacidade de reconhecer suas identidades, recordar acontecimentos anteriores e identificar pessoas conhecidas.",
+"Os registros confirmam que essas consciências conservam memórias relacionadas à própria vida até o momento da morte.",
+"Não se trata apenas de máquinas que reproduzem comportamentos antigos. Os registros apresentam evidências de continuidade da identidade dos indivíduos."
+]],
+["3. MEMÓRIAS PRESERVADAS",[
+"Os soldados mantêm lembranças de suas experiências pessoais, relações e atividades anteriores.",
+"Também reconhecem que seus corpos originais não existem mais.",
+"A preservação dessas informações é considerada um dos resultados mais importantes do projeto."
+]],
+["4. APLICAÇÕES",[
+"As unidades robóticas passaram a ser utilizadas em atividades de segurança e operações externas.",
+"A administração considera que a preservação da experiência dos soldados representa uma vantagem para a organização.",
+"Os registros de utilização são mantidos pelos departamentos responsáveis."
+]],
+["5. QUESTÕES PENDENTES",[
+"Apesar dos resultados obtidos, existem questões relacionadas à identidade e à continuidade das consciências preservadas.",
+"Os pesquisadores ainda não chegaram a uma conclusão definitiva sobre todas as diferenças entre a consciência original e sua existência em uma estrutura artificial.",
+"Os arquivos individuais devem ser preservados para futuras análises."
+]],
+["6. OBSERVAÇÃO",[
+"A Unidade de Consciência Artificial não deve ser confundida com os sistemas robóticos convencionais.",
+"As unidades envolvidas neste projeto possuem registros pessoais e memórias próprias.",
+"REGISTRO FINAL: Projeto ativo. Novas avaliações permanecem autorizadas."
+]]
+],
+chat:[
+["19:53","Daniel","Vincent, precisamos conversar sobre uma unidade robótica."],
+["19:54","Vincent","Aconteceu algum problema?"],
+["19:54","Daniel","Durante uma verificação, uma das unidades reconheceu um funcionário pelo nome."],
+["19:55","Arthur","Isso é esperado se eles já trabalharam juntos."],
+["19:55","Vincent","O problema é que o funcionário não consta nos registros de convivência daquela unidade."],
+["19:56","Arthur","Talvez o reconhecimento tenha vindo de outra memória."],
+["19:57","Daniel","Foi o que pensamos. Mas a unidade mencionou uma informação pessoal que não aparece nos arquivos disponíveis."],
+["19:58","Vincent","E não parecia estar repetindo uma gravação. Respondeu às perguntas de maneira espontânea."],
+["19:59","Arthur","Lembrem-se de que essas unidades preservam as memórias dos soldados até o momento da morte."],
+["20:00","Daniel","Então pode ser uma lembrança de antes da transferência."],
+["20:00","Arthur","Sim. Mas precisamos saber por que essa lembrança não aparece na documentação."],
+["20:01","Vincent","Você acha que alguém apagou alguma coisa?"],
+["20:02","Arthur","Não sei. E não quero que vocês tentem descobrir isso interrogando a unidade."],
+["20:03","Daniel","Entendido."]
+]},
+{
+title:"DESENVOLVIMENTO DE ARMAMENTOS",classification:"ULTRACONFIDENCIAL",origin:"DEPARTAMENTO TECNOLÓGICO",access:"AUTORIZAÇÃO SUPERIOR",status:"ATIVO",
+sections:[
+["1. OBJETIVO",[
+"O Departamento de Armamentos é responsável pelo desenvolvimento e avaliação de equipamentos destinados às atividades da Expandindo Horizontes.",
+"As pesquisas incluem tecnologias convencionais, sistemas de energia e aplicações relacionadas à magia.",
+"O departamento trabalha em conjunto com pesquisadores de tecnologia e cientistas responsáveis pelos estudos mágicos."
+]],
+["2. ARMAMENTOS EXPERIMENTAIS",[
+"Os registros indicam a existência de diferentes projetos em desenvolvimento.",
+"Alguns equipamentos utilizam fontes de energia convencionais. Outros dependem de propriedades mágicas identificadas em pesquisas anteriores.",
+"A administração considera importante manter os projetos separados, permitindo avaliar seus resultados sem confundir os registros de cada área."
+]],
+["3. FONTES DE ENERGIA",[
+"A coleção de objetos mágicos do Castelo Pangeia representa uma das fontes de pesquisa do departamento.",
+"Alguns itens podem ser utilizados como fontes de energia para equipamentos experimentais.",
+"A utilização depende sempre da autorização do Chefe.",
+"Os pesquisadores não possuem liberdade para retirar objetos da coleção por iniciativa própria."
+]],
+["4. AVALIAÇÃO DOS PROJETOS",[
+"Os equipamentos passam por avaliações antes de serem considerados aptos para utilização.",
+"Resultados positivos podem levar à continuidade imediata das pesquisas e à realização de novas avaliações.",
+"Resultados insatisfatórios levam à revisão do projeto, ao desenvolvimento de uma nova versão ou ao cancelamento.",
+"A administração não considera necessário manter projetos que não apresentem resultados relevantes."
+]],
+["5. PROJETOS RESTRITOS",[
+"Alguns registros de armamentos não aparecem nos arquivos comuns do departamento.",
+"Esses projetos possuem classificações superiores e dependem de autorização específica.",
+"Sua existência é conhecida apenas pelos funcionários que participam diretamente das pesquisas ou possuem permissão superior."
+]],
+["6. OBSERVAÇÃO FINAL",[
+"O desenvolvimento tecnológico continua sendo uma das áreas prioritárias da organização."
+]]
+],
+chat:[
+["10:12","Vincent","Daniel, você encontrou a identificação daquela fonte?"],
+["10:13","Daniel","Não. O equipamento foi registrado, mas a origem da energia não aparece."],
+["10:13","Arthur","Que equipamento?"],
+["10:14","Vincent","Um projeto experimental do departamento tecnológico. O relatório menciona uma fonte de energia especial."],
+["10:15","Arthur","Não seria um dos objetos do Castelo?"],
+["10:15","Daniel","É possível, mas não encontramos autorização de retirada no registro que consultamos."],
+["10:16","Vincent","Também não existe uma identificação correspondente no inventário."],
+["10:17","Arthur","Isso é estranho. Nenhum departamento pode utilizar os objetos sem autorização do Chefe."],
+["10:18","Daniel","Talvez a fonte não seja um objeto armazenado no Castelo."],
+["10:19","Arthur","Essa possibilidade precisa ser considerada."],
+["10:19","Vincent","O projeto continua ativo."],
+["10:20","Arthur","Então registrem a inconsistência. Não tentem descobrir a fonte por conta própria."]
+]},
+{
+title:"PROGRAMA DE INFLUÊNCIA",classification:"ULTRACONFIDENCIAL",origin:"DIRETORIA CENTRAL",access:"CIENTISTAS-CHEFES",status:"ATIVO",
+sections:[
+["1. APRESENTAÇÃO",[
+"O Programa de Influência reúne as iniciativas relacionadas à ampliação do controle político e institucional da Expandindo Horizontes.",
+"A administração considera que a presença em diferentes países não é suficiente para alcançar os objetivos estabelecidos pelo Chefe.",
+"É necessário que a organização tenha participação crescente nas decisões que afetam essas regiões."
+]],
+["2. ÁREAS DE INTERESSE",[
+"Os registros identificam diferentes áreas consideradas importantes para a expansão da influência.",
+"Entre elas estão as relações comerciais, decisões administrativas, contratos públicos e participação em projetos governamentais.",
+"A organização também acompanha mudanças políticas e acontecimentos que possam afetar suas relações internacionais."
+]],
+["3. CONTROLE INSTITUCIONAL",[
+"A presença da Expandindo Horizontes em determinadas instituições permite acompanhar decisões e manter contato com autoridades.",
+"Algumas dessas relações são conhecidas publicamente. Outras permanecem restritas aos responsáveis pelos acordos.",
+"Os relatórios demonstram que a influência da organização não possui o mesmo nível em todos os países."
+]],
+["4. PROJETO DE EXPANSÃO",[
+"A administração considera que o controle político deve fazer parte de um projeto internacional.",
+"O objetivo final estabelecido pelo Chefe ultrapassa a participação em governos individuais.",
+"A organização pretende alcançar uma situação na qual suas decisões tenham influência sobre todos os países."
+]],
+["5. REGISTRO DO OBJETIVO CENTRAL",[
+"Os documentos internos mencionam que o Chefe não pretende permanecer como responsável por uma organização internacional.",
+"Sua ambição é assumir o domínio mundial e estabelecer uma autoridade única.",
+"Aqueles que aceitarem essa autoridade poderão permanecer sob o sistema estabelecido. Os que resistirem serão considerados hereges e tratados como opositores da nova ordem."
+]],
+["6. OBSERVAÇÃO",[
+"A administração deve manter os registros deste programa separados dos documentos públicos.",
+"REGISTRO FINAL: O objetivo central permanece inalterado."
+]]
+],
+chat:[
+["22:07","Daniel","Encontrei uma referência interessante em um relatório antigo."],
+["22:08","Vincent","Mais um documento sem identificação?"],
+["22:08","Daniel","Não. Dessa vez, a identificação existe."],
+["22:09","Arthur","O que diz o relatório?"],
+["22:09","Daniel","Fala sobre a expansão da influência da organização e menciona uma autoridade mundial."],
+["22:10","Vincent","Isso não é exatamente uma novidade."],
+["22:10","Daniel","A data é que importa. O documento é muito mais antigo do que os planos políticos atuais."],
+["22:11","Arthur","Então a intenção não surgiu recentemente."],
+["22:12","Vincent","Parece que a expansão internacional sempre esteve ligada a algo maior."],
+["22:12","Arthur","O objetivo do Chefe não é apenas conquistar influência."],
+["22:13","Daniel","Você já sabia disso?"],
+["22:13","Arthur","Sei o suficiente para entender que os acontecimentos atuais fazem parte de um plano antigo."],
+["22:14","Vincent","Quanto tempo antigo?"],
+["22:15","Arthur","Mais tempo do que vocês imaginam."],
+["22:15","Daniel","Isso não responde muita coisa."],
+["22:16","Arthur","Eu sei. Mas, por enquanto, é tudo o que posso dizer."]
+]},
+{
+title:"CLASSIFICAÇÃO DE OPOSITORES",classification:"CONFIDENCIAL",origin:"DIRETORIA CENTRAL",access:"AUTORIZAÇÃO SUPERIOR",status:"ATIVO",
+sections:[
+["1. FINALIDADE",[
+"Este documento apresenta a classificação interna utilizada para registrar indivíduos, grupos e instituições considerados contrários aos objetivos da Expandindo Horizontes.",
+"A administração considera necessário manter registros separados sobre aqueles que colaboram com a organização e aqueles que se opõem às suas atividades."
+]],
+["2. CATEGORIAS DE OPOSIÇÃO",[
+"Os registros apresentam três categorias principais.",
+"OPOSIÇÃO INSTITUCIONAL: autoridades, organizações ou instituições que recusam acordos e parcerias.",
+"OPOSIÇÃO OPERACIONAL: grupos que interferem diretamente nas atividades da Expandindo Horizontes.",
+"OPOSIÇÃO IDEOLÓGICA: indivíduos e grupos que rejeitam os princípios e objetivos estabelecidos pelo Chefe.",
+"Essas categorias são utilizadas para organizar os registros internos."
+]],
+["3. CLASSIFICAÇÃO DE HEREGES",[
+"O termo herege aparece em documentos relacionados aos planos de domínio mundial.",
+"Ele é utilizado para identificar aqueles que rejeitam a autoridade que o Chefe pretende estabelecer.",
+"A classificação não depende exclusivamente de uma ação contra a organização. A oposição aos objetivos centrais também pode resultar nessa identificação."
+]],
+["4. REGISTROS HISTÓRICOS",[
+"Alguns documentos antigos já utilizavam classificações semelhantes, embora nem todos sigam o padrão atual.",
+"A administração considera importante preservar esses registros para acompanhar mudanças na terminologia e nas categorias utilizadas."
+]],
+["5. OBSERVAÇÃO",[
+"A classificação de um indivíduo não representa necessariamente a existência de um conflito direto.",
+"Os registros devem ser analisados considerando o contexto em que foram produzidos.",
+"REGISTRO FINAL: A classificação permanece em utilização nos arquivos internos."
+]]
+],
+chat:[
+["16:38","Vincent","Daniel, encontrei a palavra novamente."],
+["16:39","Daniel","Herege?"],
+["16:39","Vincent","Sim. Em um documento histórico."],
+["16:40","Arthur","Qual é a relação com os registros atuais?"],
+["16:40","Daniel","A classificação aparece em um arquivo muito antigo, mas com um significado praticamente igual ao atual."],
+["16:41","Vincent","Não é apenas uma palavra usada por acaso. O documento relaciona o termo à rejeição de uma autoridade."],
+["16:42","Arthur","E qual é a data?"],
+["16:42","Daniel","Não conseguimos determinar com precisão. O arquivo não possui uma data convencional."],
+["16:43","Arthur","O que mais está escrito?"],
+["16:43","Vincent","Uma referência a uma ordem que deveria ser aceita por todos."],
+["16:44","Daniel","Isso parece muito próximo das diretrizes atuais."],
+["16:45","Arthur","Talvez a classificação tenha sido mantida durante séculos."],
+["16:45","Vincent","Ou talvez o objetivo nunca tenha mudado."],
+["16:46","Arthur","Guardem essa informação. Ela pode ser mais importante do que parece."]
+]},
+{
+title:"PROJETOS CANCELADOS",classification:"RESTRITO",origin:"ARQUIVO CIENTÍFICO",access:"PESQUISADORES AUTORIZADOS",status:"HISTÓRICO",
+sections:[
+["1. FINALIDADE DO ARQUIVO",[
+"Este documento reúne informações sobre projetos que foram interrompidos, abandonados ou substituídos por novas pesquisas.",
+"A existência de um projeto cancelado não significa necessariamente que todos os seus resultados tenham sido considerados inúteis.",
+"Alguns estudos produziram informações que continuam sendo utilizadas por outros departamentos."
+]],
+["2. MOTIVOS DE CANCELAMENTO",[
+"Os registros apresentam diferentes motivos para o encerramento de pesquisas.",
+"Entre eles estão a ausência de resultados satisfatórios, limitações dos materiais utilizados, dificuldades de continuidade e mudanças nas prioridades da administração.",
+"Também existem projetos que foram encerrados após apresentarem resultados inesperados."
+]],
+["3. RESULTADOS APROVEITADOS",[
+"Quando um projeto é cancelado, seus resultados são avaliados antes do encerramento definitivo.",
+"Informações consideradas relevantes podem ser encaminhadas para outros departamentos.",
+"Equipamentos e materiais também podem ser reutilizados, desde que exista autorização administrativa."
+]],
+["4. PROJETOS SUBSTITUÍDOS",[
+"Algumas pesquisas foram substituídas por versões consideradas mais promissoras.",
+"Nesses casos, o projeto original permanece arquivado, enquanto a nova versão recebe uma identificação própria.",
+"A administração recomenda que os pesquisadores não confundam os resultados de projetos diferentes."
+]],
+["5. ARQUIVOS PENDENTES",[
+"Existem projetos cujo encerramento foi registrado sem uma justificativa completa.",
+"Esses casos permanecem classificados como pendentes de verificação.",
+"A ausência de informações não autoriza a criação de conclusões que não estejam presentes nos registros."
+]],
+["6. OBSERVAÇÃO FINAL",[
+"Os projetos cancelados devem permanecer preservados.",
+"Mesmo quando não apresentam resultados utilizáveis, podem conter informações importantes para pesquisas futuras."
+]]
+],
+chat:[
+["11:26","Daniel","Temos um problema com os projetos cancelados."],
+["11:26","Vincent","Outro?"],
+["11:27","Daniel","Um projeto aparece como encerrado no arquivo científico, mas continua sendo mencionado em documentos de outros departamentos."],
+["11:28","Arthur","Qual é a identificação?"],
+["11:28","Daniel","Não posso enviar o número completo por aqui."],
+["11:29","Vincent","O mais estranho é que os registros posteriores não o chamam de projeto cancelado."],
+["11:30","Arthur","Como eles o identificam?"],
+["11:30","Daniel","Como uma pesquisa em andamento."],
+["11:31","Arthur","Então o encerramento pode ter sido apenas administrativo."],
+["11:31","Vincent","Ou o projeto continuou com outro nome."],
+["11:32","Daniel","Não encontramos nenhuma autorização de substituição."],
+["11:33","Arthur","Isso precisa ser comparado com os arquivos antigos. Não assumam que houve uma irregularidade antes de verificar."],
+["11:34","Vincent","Você sempre diz para não tirarmos conclusões."],
+["11:34","Arthur","Porque uma conclusão errada pode esconder a descoberta verdadeira."]
+]},
+{
+title:"REGISTROS DA ÉPOCA DE PANGEIA",classification:"ULTRACONFIDENCIAL",origin:"ARQUIVO HISTÓRICO DO CASTELO",access:"AUTORIZAÇÃO DO CHEFE",status:"INCOMPLETO",
+sections:[
+["1. APRESENTAÇÃO",[
+"Este arquivo reúne referências históricas relacionadas ao período de Pangeia e aos primeiros registros conhecidos do Castelo Pangeia.",
+"A documentação disponível apresenta informações anteriores à fundação oficial da Expandindo Horizontes.",
+"Os registros são preservados separadamente porque não seguem os padrões administrativos estabelecidos em 1600."
+]],
+["2. EXISTÊNCIA ANTERIOR À ORGANIZAÇÃO",[
+"Os documentos confirmam que o Chefe e os Cientistas-Chefes já existiam durante a época de Pangeia.",
+"A organização, entretanto, ainda não havia sido fundada como instituição.",
+"A fundação oficial ocorreu em 1600, muito tempo depois dos primeiros registros históricos relacionados ao grupo."
+]],
+["3. O CASTELO PANGEIA",[
+"O Castelo Pangeia também possui registros que antecedem a criação da empresa.",
+"Sua localização aparece em representações antigas do continente, sendo associada a uma posição central.",
+"Atualmente, o público acredita que o local seja apenas um monumento histórico.",
+"Internamente, porém, o castelo possui funções que não aparecem nas descrições públicas.",
+"Além de sua importância administrativa, é nele que se encontra armazenada a coleção de objetos mágicos da organização."
+]],
+["4. DOCUMENTOS ANTIGOS",[
+"Parte da documentação apresenta diferenças em relação aos registros modernos.",
+"Existem anotações sem identificação de autoria, referências a locais que não aparecem nos mapas atuais e descrições de acontecimentos cuja interpretação permanece incerta.",
+"Algumas dessas informações foram mantidas sem alterações, mesmo quando não foi possível compreender seu significado."
+]],
+["5. ANOMALIAS HISTÓRICAS",[
+"Os Cientistas-Chefes conhecem grande parte da história da organização e dos acontecimentos relacionados à sua existência.",
+"Entretanto, existem mistérios associados ao Castelo Pangeia que continuam sem explicação.",
+"Nem mesmo os registros históricos disponíveis permitem estabelecer uma conclusão definitiva sobre todos esses acontecimentos."
+]],
+["6. OBSERVAÇÃO FINAL",[
+"A administração determinou que os documentos antigos sejam preservados integralmente.",
+"Nenhuma informação deve ser descartada apenas por não possuir uma explicação conhecida.",
+"REGISTRO FINAL: Arquivo histórico mantido sob autorização especial."
+]]
+],
+chat:[
+["00:18","Vincent","Daniel, você está vendo isso?"],
+["00:19","Daniel","Estou tentando entender."],
+["00:19","Arthur","O que encontraram?"],
+["00:20","Vincent","Um registro antigo do Castelo Pangeia. Não parece pertencer a nenhum dos arquivos históricos que já consultamos."],
+["00:21","Daniel","Ele apresenta uma descrição de uma parte do castelo que não corresponde à estrutura atual."],
+["00:22","Arthur","O Castelo passou por alterações?"],
+["00:22","Daniel","Não encontramos registros de uma construção ou reforma que explique a diferença."],
+["00:23","Vincent","E existe uma anotação no final."],
+["00:23","Arthur","O que diz?"],
+["00:24","Daniel","A sala permanece no mesmo lugar."],
+["00:25","Arthur","Isso é tudo?"],
+["00:25","Vincent","Não. O documento também afirma que a localização não deve ser procurada."],
+["00:26","Daniel","Consultamos outros registros. Nenhum deles menciona essa sala."],
+["00:27","Arthur","Nem os documentos dos Cientistas-Chefes?"],
+["00:27","Daniel","Nem eles."],
+["00:28","Arthur","Então encontramos algo que nem mesmo os registros conhecidos conseguem explicar."],
+["00:29","Vincent","E agora?"],
+["00:29","Arthur","Agora não fazemos nada. Guardem o documento exatamente como está."]
+]},
+{
+title:"DIRETRIZES DO CHEFE",classification:"MÁXIMA CONFIDENCIALIDADE",origin:"ADMINISTRAÇÃO CENTRAL",access:"CIENTISTAS-CHEFES",status:"RESTRITO",
+sections:[
+["1. APRESENTAÇÃO",[
+"Este arquivo reúne diretrizes relacionadas aos objetivos finais da Expandindo Horizontes.",
+"Seu conteúdo não deve ser interpretado como uma descrição das atividades públicas da instituição.",
+"As informações apresentadas correspondem aos interesses estabelecidos pelo Chefe e às responsabilidades atribuídas aos Cientistas-Chefes."
+]],
+["2. OBJETIVO FINAL",[
+"A Expandindo Horizontes não foi criada com a intenção de permanecer apenas como uma empresa internacional.",
+"Sua estrutura, seus recursos e sua presença em diferentes países fazem parte de um projeto muito maior.",
+"O objetivo do Chefe é assumir o domínio de todos os países e estabelecer uma autoridade mundial.",
+"A administração da organização deverá permanecer subordinada a esse objetivo."
+]],
+["3. AUTORIDADE",[
+"Os Cientistas-Chefes possuem o mesmo nível de autoridade entre si.",
+"Nenhum deles possui posição superior aos demais dentro dessa categoria.",
+"Todos conhecem os objetivos centrais do Chefe e participam das decisões relacionadas ao desenvolvimento da organização.",
+"A igualdade entre os Cientistas-Chefes não altera a posição do Chefe como autoridade máxima."
+]],
+["4. NOVA ORDEM",[
+"Os registros internos mencionam que aqueles que aceitarem a autoridade estabelecida poderão permanecer sob a nova ordem.",
+"Aqueles que se opuserem serão classificados como hereges.",
+"A classificação representa a rejeição aos objetivos do Chefe e será utilizada nos registros relacionados à futura administração mundial."
+]],
+["5. PERMANÊNCIA NO ANONIMATO",[
+"Existe uma diretriz expressa relacionada à identidade do Chefe.",
+"Mesmo após a expansão completa da organização, sua identidade não deverá ser apresentada publicamente.",
+"O domínio mundial não depende de reconhecimento pessoal.",
+"A administração deverá continuar funcionando sem revelar a verdadeira identidade daquele que ocupa a posição máxima."
+]],
+["6. OBSERVAÇÃO DOS CIENTISTAS-CHEFES",[
+"Os Cientistas-Chefes devem manter suas atividades de acordo com as diretrizes estabelecidas.",
+"Projetos científicos, relações internacionais, pesquisas e iniciativas políticas devem continuar sendo avaliados considerando o objetivo final.",
+"A organização não deve confundir seus resultados intermediários com a conclusão do projeto."
+]],
+["7. ÚLTIMO REGISTRO",[
+"Este arquivo não apresenta uma data prevista para a conclusão do projeto.",
+"A administração considera que a expansão ainda está em andamento e que existem etapas que dependem de decisões futuras.",
+"REGISTRO FINAL: Diretrizes preservadas. Nenhuma divulgação externa autorizada."
+]]
+],
+chat:[
+["02:41","Daniel","Arthur, precisamos falar imediatamente."],
+["02:41","Arthur","O que aconteceu?"],
+["02:42","Vincent","Apareceu um quarto canal no dispositivo."],
+["02:42","Arthur","Quarto canal? Isso não deveria ser possível."],
+["02:43","Daniel","Nós também pensamos isso. Verificamos o aparelho, mas não encontramos nenhuma alteração física."],
+["02:44","Vincent","O canal estava inativo até alguns minutos atrás."],
+["02:44","Arthur","Alguém enviou alguma coisa?"],
+["02:45","Daniel","Sim. Uma mensagem."],
+["02:45","Arthur","De quem?"],
+["02:46","Vincent","Não existe identificação. Só apareceu um código desconhecido."],
+["02:46","Arthur","Qual foi o conteúdo?"],
+["02:47","Daniel","Vocês demoraram."],
+["02:47","Arthur","..."],
+["02:48","Vincent","Arthur?"],
+["02:48","Arthur","Não respondam."],
+["02:49","Daniel","Por quê?"],
+["02:49","Arthur","Porque essa pessoa sabe que estamos investigando."],
+["02:50","Vincent","Como ela poderia saber?"],
+["02:50","Arthur","Não sei. Mas quero que vocês parem de utilizar o dispositivo por enquanto."],
+["02:51","Daniel","E você?"],
+["02:51","Arthur","Vou verificar algumas coisas pessoalmente."],
+["02:52","Vincent","Arthur, apareceu outra mensagem."],
+["02:52","Arthur","O que diz?"],
+["02:53","Daniel","O Castelo não é o único lugar que guarda segredos."],
+["02:53","Arthur","Desliguem o canal."],
+["02:54","Vincent","Já desligamos."],
+["02:55","Daniel","Arthur... quem você acha que é?"],
+["02:56","Arthur","Ainda não sei."],
+["02:56","Arthur","Mas essa pessoa conhece informações que não deveria conhecer."]
+]}
+];
+
+let encrypted = true;
+let selected = 0;
+
+function caesar(text, shift){
+  return Array.from(text).map(ch=>{
+    const code=ch.charCodeAt(0);
+    if(code>=65&&code<=90)return String.fromCharCode((code-65+shift+26)%26+65);
+    if(code>=97&&code<=122)return String.fromCharCode((code-97+shift+26)%26+97);
+    return ch;
+  }).join("");
+}
+function showText(text){return encrypted?caesar(text,3):text;}
+function renderMenu(){
+  const menu=document.getElementById("navlist");
+  menu.innerHTML="";
+  docs.forEach((doc,i)=>{
+    const b=document.createElement("button");
+    b.className="doclink"+(i===selected?" active":"");
+    b.innerHTML=`${showText("ARQUIVO "+String(i+1).padStart(2,"0"))}<small>${showText(doc.title)}</small>`;
+    b.onclick=()=>{selected=i;renderMenu();renderDoc();};
+    menu.appendChild(b);
+  });
+}
+function renderDoc(){
+  const d=docs[selected], el=document.getElementById("document");
+  let out=`<div class="doc-head">
+    <div class="doc-no">${showText("ARQUIVO "+String(selected+1).padStart(2,"0"))}</div>
+    <h2 class="doc-title">${showText(d.title)}</h2>
+    <div class="meta">
+      <div><b>${showText("CLASSIFICAÇÃO:")}</b> ${showText(d.classification)}</div>
+      <div><b>${showText("ORIGEM:")}</b> ${showText(d.origin)}</div>
+      <div><b>${showText("ACESSO:")}</b> ${showText(d.access)}</div>
+      <div><b>${showText("STATUS:")}</b> ${showText(d.status)}</div>
+    </div>
+  </div>`;
+  d.sections.forEach(s=>{
+    out+=`<section class="section"><h3>${showText(s[0])}</h3>`;
+    s[1].forEach(p=>out+=`<p>${showText(p)}</p>`);
+    out+=`</section>`;
+  });
+  out+=`<div class="dialogue"><div class="dialogue-title">${showText("REGISTRO DE COMUNICAÇÃO // CONVERSA ANEXADA")}</div>`;
+  d.chat.forEach(m=>{
+    out+=`<div class="message"><span class="time">${showText("["+m[0]+"]")}</span><span class="speaker">${showText(m[1])}:</span> ${showText(m[2])}</div>`;
+  });
+  out+=`<div class="cipher-label">${showText("CÓDIGO CIFRADO: CONVERSA INTEGRADA AO DOCUMENTO")}</div></div>`;
+  el.innerHTML=out;
+}
+function updateMode(){
+  document.getElementById("toggle").textContent=encrypted?"DESCRIPTOGRAFAR":"CRIPTOGRAFAR";
+  document.getElementById("brand").textContent=showText("EXPANDINDO HORIZONTES // TERMINAL INTERNO");
+  document.getElementById("kicker").textContent=showText("SISTEMA DE ARQUIVOS // ACESSO IRRESTRITO");
+  document.getElementById("mainTitle").textContent=showText("REPOSITÓRIO DE DOCUMENTOS");
+  document.getElementById("introText").textContent=showText("Acervo interno da Expandindo Horizontes. Selecione um arquivo para consultar seu conteúdo e os registros anexados.");
+  document.getElementById("notice").textContent=showText("AVISO: os documentos apresentados possuem diferentes níveis de classificação. A visualização nesta interface não altera sua classificação administrativa.");
+  document.getElementById("navtitle").textContent=showText("ÍNDICE DE ARQUIVOS");
+  document.getElementById("footer").textContent=showText("EXPANDINDO HORIZONTES // REGISTRO DIGITAL // FIM DA INTERFACE");
+  renderMenu();renderDoc();
+}
+document.getElementById("toggle").addEventListener("click",()=>{
+  encrypted=!encrypted;
+  updateMode();
+});
+updateMode();
+</script>
+</body>
+</html>
